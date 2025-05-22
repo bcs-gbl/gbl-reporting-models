@@ -6,10 +6,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class TimeEntry extends Model
 {
-    protected $connection = 'mysqlreporting';
     protected $table = 'time_entries';
     public $incrementing = false;
     protected $keyType = 'string';
+    protected $connection;
+
+    public function __construct(array $attributes = [])
+    {
+        parent::__construct($attributes);
+        $this->connection = config('reportingmodels.connection', 'mysqlreporting');
+    }
 
     protected $fillable = [
         'id',

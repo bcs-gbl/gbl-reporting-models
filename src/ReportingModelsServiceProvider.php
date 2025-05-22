@@ -11,7 +11,15 @@ class ReportingModelsServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Itt regisztrálhatsz később pl. migrációkat, configokat, stb.
+        $this->publishes([
+            __DIR__.'/../config/reportingmodels.php' => config_path('reportingmodels.php'),
+        ], 'reportingmodels-config');
+
+        $this->publishes([
+            __DIR__.'/../database/migrations/' => database_path('migrations'),
+        ], 'reportingmodels-migrations');
+
+        $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
     }
 
     /**
